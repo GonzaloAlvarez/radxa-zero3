@@ -1,0 +1,15 @@
+diff --git a/src/share/rsdk/configs/products.json b/src/share/rsdk/configs/products.json
+index 9286c87..1e37cd8 100644
+--- a/src/share/rsdk/configs/products.json
++++ b/src/share/rsdk/configs/products.json
+@@ -181,7 +181,7 @@
+         "product_full_name": "Radxa ZERO 3",
+         "soc": "rk3566",
+         "supported_suite": ["bookworm"],
+-        "supported_edition": ["kde"]
++        "supported_edition": ["kde", "cli"]
+     },
+     {
+         "product": "rock-3c",
+diff --git a/src/share/rsdk/infra-package/.envrc b/src/share/rsdk/infra-package/.envrc
+index 6de8a8a..faa8210 100644

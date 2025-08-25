@@ -1,0 +1,77 @@
+diff --git a/config/before.txt b/config/before.txt
+index 98da7b0..aa2ba78 100644
+--- a/config/before.txt
++++ b/config/before.txt
+@@ -9,34 +9,23 @@ log "Running before.txt as first boot configuration"
+ # Update generic hostname
+ # Command:
+ #   update_generic_hostname <generic hostname>
+-update_generic_hostname rock-2 radxa-rk3528 radxa-rk3576
++update_generic_hostname zero3
+
+ # Create default accounts
+ # Commands:
+ #   add_user <user name> <password>
+ #   user_append_group <user name> <group>
+ #
+-add_user radxa radxa
+-user_append_group radxa sudo
+-user_append_group radxa audio
+-user_append_group radxa video
+-user_append_group radxa plugdev
+-user_append_group radxa render
+-user_append_group radxa gpio
+-user_append_group radxa i2c
+-user_append_group radxa spidev
+-user_append_group radxa pwm
+-
+-add_user rock rock
+-user_append_group rock sudo
+-user_append_group rock audio
+-user_append_group rock video
+-user_append_group rock plugdev
+-user_append_group rock render
+-user_append_group rock gpio
+-user_append_group rock i2c
+-user_append_group rock spidev
+-user_append_group rock pwm
++add_user [USERNAME] [PASSWORD]
++user_append_group gonzalo sudo
++user_append_group gonzalo audio
++user_append_group gonzalo video
++user_append_group gonzalo plugdev
++user_append_group gonzalo render
++user_append_group gonzalo gpio
++user_append_group gonzalo i2c
++user_append_group gonzalo spidev
++user_append_group gonzalo pwm
+
+ # Resize root partition at the filesystem level
+ #
+@@ -68,7 +57,7 @@ update_locale en_US.UTF-8
+ # Command:
+ #   connect_wi-fi <network name> [password]
+ #
+-#connect_wi-fi private_network password
++connect_wi-fi [WIFI_NAME] [WIFI_PASSWORD]
+
+# Enable SSH on headless first boot
+ # Keyword:
+@@ -78,10 +67,14 @@ update_locale en_US.UTF-8
+ # Command:
+ #   enable_service <systemd unit name>
+ #
+-if headless enable_service ssh
++enable_service ssh
+
+ # Remove first-boot package
+ # Command:
+ #   remove_packages <package names>
+ #
+-remove_packages rsetup-config-first-boot
++remove_packages rsetup-config-first-boot
++remove_packages kitty-terminfo foot-terminfo
++remove_packages pipewire wireplumber
++
++# Update system
++system_update
